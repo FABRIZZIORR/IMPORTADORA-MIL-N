@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Importadora Milán | Lujo y Exclusividad en Guatemala</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Importadora Milán</div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#coleccion">Colección</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="carrito">
+            🛒 <span id="contador-carrito">0</span>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content animar-scroll">
+            <h1>Elegancia que define tu estilo</h1>
+            <p>Descubre nuestra exclusiva selección de marcas de lujo en Guatemala.</p>
+            <a href="#coleccion" class="btn-dorado">Ver Colección</a>
+        </div>
+    </section>
+
+    <section id="coleccion" class="productos">
+        <h2 class="animar-scroll">Nuestra Colección</h2>
+        
+        <div class="filtros animar-scroll">
+            <button class="btn-filtro activo" onclick="filtrarProductos('todos')">Todos</button>
+            <button class="btn-filtro" onclick="filtrarProductos('hombres')">Hombres</button>
+            <button class="btn-filtro" onclick="filtrarProductos('mujeres')">Mujeres</button>
+            <button class="btn-filtro" onclick="filtrarProductos('accesorios')">Accesorios</button>
+        </div>
+
+        <div class="grid-productos">
+            
+            <div class="tarjeta-producto animar-scroll" data-categoria="hombres">
+                <img src="https://images.unsplash.com/photo-1593030761756-1d1cb5486e9e?q=80&w=800&auto=format&fit=crop" alt="Traje Armani">
+                <h3>Traje de Gala Armani</h3>
+                <p class="precio">Q 12,500.00</p>
+                <button class="btn-comprar" onclick="abrirModal('Traje de Gala Armani', 12500, 'Traje de dos piezas en lana virgen color azul noche, corte italiano perfecto para eventos de gala.', 'https://images.unsplash.com/photo-1593030761756-1d1cb5486e9e?q=80&w=800&auto=format&fit=crop')">Ver Detalles</button>
+            </div>
+
+            <div class="tarjeta-producto animar-scroll" data-categoria="accesorios mujeres">
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=800&auto=format&fit=crop" alt="Bolso Prada">
+                <h3>Bolso Prada de Cuero</h3>
+                <p class="precio">Q 18,200.00</p>
+                <button class="btn-comprar" onclick="abrirModal('Bolso Prada de Cuero', 18200, 'Elegante bolso de mano en cuero Saffiano genuino, con detalles dorados y el icónico logo de Prada.', 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=800&auto=format&fit=crop')">Ver Detalles</button>
+            </div>
+
+            <div class="tarjeta-producto animar-scroll" data-categoria="accesorios hombres">
+                <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=800&auto=format&fit=crop" alt="Reloj Rolex">
+                <h3>Reloj Rolex Submariner</h3>
+                <p class="precio">Q 85,000.00</p>
+                <button class="btn-comprar" onclick="abrirModal('Reloj Rolex Submariner', 85000, 'El clásico reloj de buceo, fabricado en acero Oystersteel con esfera negra y bisel cerámico.', 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=800&auto=format&fit=crop')">Ver Detalles</button>
+            </div>
+
+            <div class="tarjeta-producto animar-scroll" data-categoria="hombres">
+                <img src="https://images.unsplash.com/photo-1614252339460-e1c50e413155?q=80&w=800&auto=format&fit=crop" alt="Zapatos Oxford">
+                <h3>Zapatos Oxford Ferragamo</h3>
+                <p class="precio">Q 5,800.00</p>
+                <button class="btn-comprar" onclick="abrirModal('Zapatos Oxford Ferragamo', 5800, 'Calzado formal para caballero, hecho a mano en Italia con cuero de becerro de la más alta calidad.', 'https://images.unsplash.com/photo-1614252339460-e1c50e413155?q=80&w=800&auto=format&fit=crop')">Ver Detalles</button>
+            </div>
+
+            <div class="tarjeta-producto animar-scroll" data-categoria="mujeres">
+                <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?q=80&w=800&auto=format&fit=crop" alt="Vestido de Noche">
+                <h3>Vestido de Noche Versace</h3>
+                <p class="precio">Q 22,500.00</p>
+                <button class="btn-comprar" onclick="abrirModal('Vestido de Noche Versace', 22500, 'Impresionante vestido de noche en seda negra con detalles dorados y corte asimétrico.', 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?q=80&w=800&auto=format&fit=crop')">Ver Detalles</button>
+            </div>
+
+            <div class="tarjeta-producto animar-scroll" data-categoria="accesorios">
+                <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=800&auto=format&fit=crop" alt="Gafas Gucci">
+                <h3>Gafas de Sol Gucci</h3>
+                <p class="precio">Q 3,500.00</p>
+                <button class="btn-comprar" onclick="abrirModal('Gafas de Sol Gucci', 3500, 'Diseño oversize tipo aviador, cristales polarizados y montura dorada con el logo entrelazado.', 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=800&auto=format&fit=crop')">Ver Detalles</button>
+            </div>
+
+            <div class="tarjeta-producto animar-scroll" data-categoria="accesorios hombres">
+                <img src="https://images.unsplash.com/photo-1624222247344-550fb60583dc?q=80&w=800&auto=format&fit=crop" alt="Cinturón LV">
+                <h3>Cinturón Louis Vuitton</h3>
+                <p class="precio">Q 4,900.00</p>
+                <button class="btn-comprar" onclick="abrirModal('Cinturón Louis Vuitton', 4900, 'Cinturón reversible en lona Damier con hebilla metálica dorada de las iniciales LV.', 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?q=80&w=800&auto=format&fit=crop')">Ver Detalles</button>
+            </div>
+
+            <div class="tarjeta-producto animar-scroll" data-categoria="hombres mujeres">
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800&auto=format&fit=crop" alt="Chaqueta Cuero">
+                <h3>Chaqueta Saint Laurent</h3>
+                <p class="precio">Q 28,000.00</p>
+                <button class="btn-comprar" onclick="abrirModal('Chaqueta Saint Laurent', 28000, 'Chaqueta estilo biker en cuero negro genuino, un clásico atemporal del rock-chic.', 'https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800&auto=format&fit=crop')">Ver Detalles</button>
+            </div>
+
+            <div class="tarjeta-producto animar-scroll" data-categoria="accesorios mujeres">
+                <img src="https://images.unsplash.com/photo-1599643478524-fb66f70a0066?q=80&w=800&auto=format&fit=crop" alt="Collar Perlas">
+                <h3>Collar de Perlas Chanel</h3>
+                <p class="precio">Q 15,300.00</p>
+                <button class="btn-comprar" onclick="abrirModal('Collar de Perlas Chanel', 15300, 'Sofisticado collar largo de perlas de imitación nacaradas con el emblema CC.', 'https://images.unsplash.com/photo-1599643478524-fb66f70a0066?q=80&w=800&auto=format&fit=crop')">Ver Detalles</button>
+            </div>
+
+            <div class="tarjeta-producto animar-scroll" data-categoria="accesorios hombres">
+                <img src="https://images.unsplash.com/photo-1589756823695-278bc923f962?q=80&w=800&auto=format&fit=crop" alt="Corbata Hermès">
+                <h3>Corbata de Seda Hermès</h3>
+                <p class="precio">Q 2,100.00</p>
+                <button class="btn-comprar" onclick="abrirModal('Corbata de Seda Hermès', 2100, 'Corbata 100% seda estampada a mano con los característicos diseños ecuestres de la marca.', 'https://images.unsplash.com/photo-1589756823695-278bc923f962?q=80&w=800&auto=format&fit=crop')">Ver Detalles</button>
+            </div>
+
+            <div class="tarjeta-producto animar-scroll" data-categoria="accesorios mujeres">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=800&auto=format&fit=crop" alt="Pendientes Diamantes">
+                <h3>Pendientes Tiffany & Co.</h3>
+                <p class="precio">Q 45,000.00</p>
+                <button class="btn-comprar" onclick="abrirModal('Pendientes Tiffany & Co.', 45000, 'Pendientes de gota en oro blanco de 18k con pavé de diamantes brillantes.', 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=800&auto=format&fit=crop')">Ver Detalles</button>
+            </div>
+
+            <div class="tarjeta-producto animar-scroll" data-categoria="mujeres">
+                <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=800&auto=format&fit=crop" alt="Abrigo Burberry">
+                <h3>Trench Coat Burberry</h3>
+                <p class="precio">Q 19,500.00</p>
+                <button class="btn-comprar" onclick="abrirModal('Trench Coat Burberry', 19500, 'El icónico abrigo gabardina en color beige, resistente al agua y forrado con el clásico patrón de cuadros.', 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=800&auto=format&fit=crop')">Ver Detalles</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contacto" class="contacto">
+        <div class="animar-scroll">
+            <h2>Contáctanos</h2>
+            <p>Déjanos un mensaje y nuestros asesores de estilo se comunicarán contigo a la brevedad.</p>
+            
+            <form id="formulario-contacto" class="formulario">
+                <div class="grupo-input">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Juan Pérez">
+                </div>
+                <div class="grupo-input">
+                    <label for="correo">Correo Electrónico</label>
+                    <input type="email" id="correo" required placeholder="ejemplo@correo.com">
+                </div>
+                <div class="grupo-input">
+                    <label for="mensaje">Tu Mensaje</label>
+                    <textarea id="mensaje" rows="4" required placeholder="¿En qué podemos ayudarte?"></textarea>
+                </div>
+                <button type="submit" class="btn-dorado btn-enviar">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h2>Importadora Milán</h2>
+            <p>Excelencia y lujo en cada detalle.</p>
+            <div class="equipo">
+                <p><strong>Desarrollado por:</strong></p>
+                <p>Fabrizzio Ramos | David Corado | Gregory Sanchez</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal-producto" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal()">&times;</span>
+            <div class="modal-grid">
+                <img id="modal-img" src="" alt="Producto">
+                <div class="modal-info">
+                    <h2 id="modal-titulo">Título</h2>
+                    <p class="precio" id="modal-precio">Q 0.00</p>
+                    <p id="modal-desc" class="modal-descripcion">Descripción del producto...</p>
+                    <button class="btn-comprar btn-modal" id="btn-modal-comprar">Añadir al Carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notificacion" class="notificacion oculto"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
